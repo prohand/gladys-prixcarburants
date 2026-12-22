@@ -200,7 +200,10 @@ test('a pull that fails still reports the failure rather than a warming card', a
 
 // --- "Cheapest around me" ----------------------------------------------------
 
-test('the ranking sorts the stations by price and badges the cheapest', async () => {
+test('the ranking sorts the stations by price and badges the cheapest', async (t) => {
+  // The short date gains the year once it is no longer the current one: on the
+  // real clock, this test would start failing every January 1st.
+  t.mock.timers.enable({ apis: ['Date'], now: new Date('2026-09-22T09:30:00+02:00') });
   const cheap = createStation({ id: '1', name: 'Cheap', prices: { gazole: 1.599 } });
   const pricey = createStation({ id: '2', name: 'Pricey', prices: { gazole: 1.899 } });
   const { context } = contextWith([pricey, cheap]);
