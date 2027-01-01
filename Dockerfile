@@ -11,7 +11,7 @@
 # Pinned by digest (multi-arch index of node:24-alpine) so a rebuild of the
 # same tag cannot change the runtime under a release; Dependabot's `docker`
 # ecosystem bumps the tag and the digest together.
-FROM node:24-alpine@sha256:8a32c8cf649a49915a66e81e7a609223c708d0adabf288ee3f4077d765542f85
+FROM node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
 
 # dumb-init: handles signals (SIGTERM) correctly for a graceful shutdown.
 RUN apk add --no-cache dumb-init
